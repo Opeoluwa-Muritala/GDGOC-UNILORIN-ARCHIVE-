@@ -1,0 +1,24 @@
+name: Main release source check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  main-source:
+    name: main-source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require dev as the pull request source
+        env:
+          SOURCE_BRANCH: ${{ github.head_ref }}
+          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "$SOURCE_BRANCH" != "dev" ] || [ "$SOURCE_REPOSITORY" != "$TARGET_REPOSITORY" ]; then
+            echo "Pull requests to main must come from dev."
+            exit 1
+          fi
