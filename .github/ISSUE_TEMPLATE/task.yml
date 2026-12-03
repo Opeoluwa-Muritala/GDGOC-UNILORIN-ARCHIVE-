@@ -1,0 +1,33 @@
+name: Task
+description: Track implementation or operational work
+title: "[task] "
+labels: ["setup"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task description
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["P0", "P1", "P2"]
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Link blocking or prerequisite issues, or write "None".
+    validations:
+      required: true
