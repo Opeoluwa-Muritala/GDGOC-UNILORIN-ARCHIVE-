@@ -1,0 +1,6 @@
+# Replace these placeholders with active GitHub usernames or teams.
+* @your-github-handle
+/docs/ @docs-owner
+/backend/ @backend-owner
+/frontend/ @frontend-owner
+/.github/ @repo-maintainers

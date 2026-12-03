@@ -1,0 +1,18 @@
+name: Staging deployment placeholder
+
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  staging-deploy-placeholder:
+    name: Staging deploy target not selected
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report deployment setup needed
+        run: |
+          echo "::warning::Choose a staging host and configure credentials before enabling deployment."
+          echo "See the TODO in README.md and docs/ARCHITECTURE.md."
