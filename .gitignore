@@ -31,8 +31,12 @@ temp/
 *.sqlite
 *.sqlite3
 *.db
-uploads/
-storage/
+# Runtime upload folders only. Never ignore src/uploads or src/storage:
+# anchoring these patterns with a leading slash keeps source modules tracked.
+/uploads/
+/backend/uploads/
+/storage/
+/backend/storage/
 
 # Operating systems and editors
 .DS_Store
