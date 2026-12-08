@@ -12,6 +12,7 @@ import programmesRouter from './routes/programmes.js';
 console.log('app.ts loaded');
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors());
