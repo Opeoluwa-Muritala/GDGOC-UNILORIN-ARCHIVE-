@@ -205,7 +205,7 @@ Every error uses one envelope:
 | Status | `code` | When |
 | --- | --- | --- |
 | `422` | `VALIDATION_ERROR` | Invalid input. **All** problems are returned together in `fields` |
-| `413` | `LIMIT_FILE_SIZE` | A file is over the 50 MB upload cap |
+| `413` | `LIMIT_FILE_SIZE` | A file is over the 100 MB upload cap |
 | `400` | `LIMIT_UNEXPECTED_FILE` and other multer codes | Wrong file field name, or more than 4 `images` |
 | `404` | `NOT_FOUND` | Unknown route, unknown project, or malformed id |
 | `429` | `RATE_LIMITED` | More than 20 submissions per 15 minutes from one IP |
@@ -226,7 +226,7 @@ Show each message under the matching field.
 | `images.0`, `images.1`, ... | An extra image, by index among the images sent |
 | `appFile` | Not an APK or ZIP |
 
-Image and app file size limits: an image over 5 MB gives a `422` on its field. A file over 100 MB is cut off earlier with a `413`.
+Image and app file size limits: an image over 5 MB gives a `422` on its field. Any file over 100 MB never reaches validation: multer stops it with a `413`.
 
 ---
 
