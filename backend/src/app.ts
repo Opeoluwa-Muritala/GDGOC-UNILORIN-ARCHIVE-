@@ -9,8 +9,6 @@ import { ValidationError } from './error.js';
 import { uploadsRoot } from './storage/storage.js';
 import programmesRouter from './routes/programmes.js';
 
-console.log('app.ts loaded');
-
 const app = express();
 app.set('trust proxy', 1);
 
@@ -26,8 +24,6 @@ app.get('/api/health', async (_req, res) => {
   await pool.query('SELECT 1');
   res.json({ status: 'ok' });
 });
-
-app.use('/api/projects', router);
 
 app.use((_req, res) => {
   res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' } });
