@@ -4,21 +4,37 @@ This file is the single source of truth for AI coding agents. Follow it together
 
 ## Project summary
 
-Build Archive is a public archive of projects built during GDGoC programmes. Visitors browse by programme and tenure; contributors sign in to submit projects. The selected application stack is not yet known or configured.
+Build Archive is a public archive of projects built during GDGoC programmes. Visitors browse by programme and tenure and can submit projects. The MVP uses Next.js/React for the frontend and Express/PostgreSQL for the API; see `docs/ARCHITECTURE.md`.
 
 ## Architecture and folder map
 
-The intended application architecture is not selected. Record the decision and component boundaries in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before adding runtime code.
+The current application architecture and component boundaries are recorded in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Update it when an architectural decision changes.
 
+- `frontend/src/app/` — Next.js routes and layouts
+- `frontend/src/features/` — feature-specific UI
+- `frontend/src/shared/` — shared API, types, and UI
+- `backend/` — Express API and PostgreSQL integration
+- `API.md` — implemented MVP API contract
 - `docs/PRD.md` — product requirements and delivery phases
 - `docs/ARCHITECTURE.md` — architecture and stack decision
-- `docs/API.md` — backend/frontend API handoff contract
 - `.github/` — contribution templates, ownership, and workflow placeholders
 - `.github/rulesets/` — branch-protection ruleset payloads
 
 ## Commands
 
-No install, dev, test, lint, or build commands exist yet because no stack or dependency manifest is present. After choosing a stack, update this section and `README.md` with the exact commands.
+Frontend commands from the repository root:
+
+- `npm --prefix frontend run dev -- --port 3001` — start the frontend alongside the API on port 3000
+- `npm --prefix frontend run lint` — lint the frontend
+- `npm --prefix frontend run build` — production build
+
+Backend commands from the repository root:
+
+- `pnpm --dir backend dev` — start the API
+- `pnpm --dir backend build` — compile the API
+- `pnpm --dir backend typecheck` — type-check the API
+
+There is no configured automated test command yet. Document new commands here and in `README.md`.
 
 ## Coding conventions
 
