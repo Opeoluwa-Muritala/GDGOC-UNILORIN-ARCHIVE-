@@ -137,20 +137,11 @@ export async function getProject(req: Request, res: Response): Promise<void> {
   });
 }
 
-const defaultProgrammes = ['Builders Jam', 'Hackathon', 'Webinar', 'Training', 'Workshop'];
+// const defaultProgrammes = ['Builders Jam', 'Hackathon', 'Webinar', 'Training', 'Workshop'];
 
 export async function listProgrammes(_req: Request, res: Response): Promise<void> {
-  const { rows } = await pool.query<{ programme: string }>(
-    `SELECT DISTINCT ON (lower(programme)) programme
-     FROM projects
-     ORDER BY lower(programme), created_at DESC`,
+  const { rows } = await pool.query<{ name: string }>(
+    'SELECT name FROM programmes ORDER BY lower(name)',
   );
-
-  const byKey = new Map<string, string>();
-  for (const name of [...defaultProgrammes, ...rows.map((row) => row.programme)]) {
-    const key = name.toLowerCase();
-    if (!byKey.has(key)) byKey.set(key, name);
-  }
-
-  res.json({ data: [...byKey.values()].sort((a, b) => a.localeCompare(b)) });
+  res.json({ data: rows.map((row) => row.name) });
 }

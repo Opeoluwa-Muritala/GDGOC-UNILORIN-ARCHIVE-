@@ -108,7 +108,22 @@ export async function createProject(req: Request, res: Response): Promise<void> 
       throw new ValidationError(fields);
     }
 
-    // 4. Store files, then write to the database
+        // 4. Programme must be one from the list; use the list's exact spelling
+    const submittedProgramme = text(req.body.programme).trim();
+    let programmeName: string | null = null;
+    if (submittedProgramme) {
+      const { rows } = await pool.query<{ name: string }>(
+        'SELECT name FROM programmes WHERE lower(name) = lower($1)',
+        [submittedProgramme],
+      );
+      if (rows[0]) {
+        programmeName = rows[0].name;
+      } else {
+        fields.programme ??= 'Choose a programme from the list';
+      }
+    }
+
+    // 5. Store files, then write to the database
     const coverKey = `covers/${randomUUID()}.${coverKind}`;
     await saveFile(cover.path, coverKey);
     savedKeys.push(coverKey);
@@ -140,7 +155,7 @@ export async function createProject(req: Request, res: Response): Promise<void> 
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
          RETURNING id`,
         [
-          data.name, data.teamName, data.programme, data.year, data.description,
+          data.name, data.teamName, programmeName ?? data.programme, data.year, data.description,
           data.builders, data.githubUrl ?? null, data.liveUrl ?? null, appKey, coverKey,
         ],
       );
