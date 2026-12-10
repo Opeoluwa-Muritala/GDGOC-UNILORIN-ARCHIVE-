@@ -4,18 +4,33 @@ GDGoC Project Archive Platform: a public archive for projects built during GDGoC
 
 ## Stack and setup
 
-The application stack has not been selected. This repository currently contains planning and setup files only; there are no runtime dependencies or app commands yet.
+The MVP frontend uses Next.js 16, React 19, TypeScript, and Tailwind CSS 4. The API uses Express 5, TypeScript, and PostgreSQL. See [Architecture](docs/ARCHITECTURE.md) and the implemented [API contract](API.md).
 
 ```sh
 git clone https://github.com/Opeoluwa-Muritala/GDGOC-UNILORIN-ARCHIVE-.git
 cd GDGOC-UNILORIN-ARCHIVE-
 ```
 
-Choose and document the stack in [Architecture](docs/ARCHITECTURE.md) before adding application code. There are currently no application environment variables; see `.env.example`.
+Configure the backend's root `.env` from `.env.example`, including `DATABASE_URL`. Set `NEXT_PUBLIC_API_URL=http://localhost:3000` in `frontend/.env.local` for local API requests.
 
 ## Run, test, lint, and build
 
-Not configured until the application stack is selected. Do not infer commands or environment variables. Update this section and `AGENTS.md` with the chosen commands.
+Start the backend and frontend in separate terminals:
+
+```sh
+pnpm --dir backend dev
+npm --prefix frontend run dev -- --port 3001
+```
+
+The backend defaults to port 3000; the frontend uses port 3001 to avoid a port conflict.
+
+```sh
+npm --prefix frontend run lint
+npm --prefix frontend run build
+pnpm --dir backend typecheck
+```
+
+There is no automated test command configured yet.
 
 ## Branch and deploy flow
 
