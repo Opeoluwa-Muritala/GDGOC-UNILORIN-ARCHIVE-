@@ -24,6 +24,7 @@ const searchFilter = `
    OR p.name ILIKE $1
    OR p.team_name ILIKE $1
    OR p.programme ILIKE $1
+   OR EXISTS (SELECT 1 FROM unnest(p.builders) AS b WHERE b ILIKE $1)
    OR EXISTS (
      SELECT 1 FROM team_members m
      WHERE m.project_id = p.id AND m.full_name ILIKE $1
@@ -100,19 +101,15 @@ export async function getProject(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const [project, images, members] = await Promise.all([
+  const [project, images] = await Promise.all([
     pool.query(
-      `SELECT id, name, team_name, programme, year, description,
+      `SELECT id, name, team_name, programme, year, description, builders,
               github_url, live_url, app_file_key, cover_image_key, created_at
        FROM projects WHERE id = $1`,
       [id.data],
     ),
     pool.query(
       'SELECT storage_key FROM project_images WHERE project_id = $1 ORDER BY position',
-      [id.data],
-    ),
-    pool.query(
-      'SELECT full_name FROM team_members WHERE project_id = $1 ORDER BY full_name',
       [id.data],
     ),
   ]);
@@ -130,24 +127,21 @@ export async function getProject(req: Request, res: Response): Promise<void> {
     programme: row.programme,
     year: row.year,
     description: row.description,
+    builders: row.builders,
     githubUrl: row.github_url,
     liveUrl: row.live_url,
     appFileUrl: row.app_file_key ? publicUrl(row.app_file_key) : null,
     coverImageUrl: publicUrl(row.cover_image_key),
     images: images.rows.map((image) => publicUrl(image.storage_key)),
-    members: members.rows.map((member) => ({ fullName: member.full_name })),
     createdAt: row.created_at,
   });
 }
 
+// const defaultProgrammes = ['Builders Jam', 'Hackathon', 'Webinar', 'Training', 'Workshop'];
+
 export async function listProgrammes(_req: Request, res: Response): Promise<void> {
-  const { rows } = await pool.query<{ programme: string }>(
-    `SELECT programme FROM (
-       SELECT DISTINCT ON (lower(programme)) programme
-       FROM projects
-       ORDER BY lower(programme), created_at DESC
-     ) names
-     ORDER BY lower(programme)`,
+  const { rows } = await pool.query<{ name: string }>(
+    'SELECT name FROM programmes ORDER BY lower(name)',
   );
-  res.json({ data: rows.map((row) => row.programme) });
+  res.json({ data: rows.map((row) => row.name) });
 }
