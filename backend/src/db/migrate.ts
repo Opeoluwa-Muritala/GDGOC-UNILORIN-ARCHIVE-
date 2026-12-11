@@ -30,6 +30,10 @@ async function migrate(): Promise<void> {
     if (applied.has(file)) continue;
 
     const sql = await readFile(path.join(migrationsDir, file), 'utf8');
+    if (sql.trim() === '') {
+      throw new Error(`Migration ${file} is empty`);
+    }
+
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
