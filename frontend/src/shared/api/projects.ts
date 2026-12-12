@@ -50,6 +50,10 @@ export function createProject(
   form.append("description", submission.description.trim());
   form.append("githubUrl", submission.githubUrl.trim());
   form.append("liveUrl", submission.liveUrl.trim());
+  form.append(
+    "builders",
+    submission.members.map((member) => member.fullName.trim()).filter(Boolean).join("\n"),
+  );
   form.append("members", JSON.stringify(submission.members));
   form.append("website", "");
   form.append("cover", submission.cover);
