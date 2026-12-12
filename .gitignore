@@ -1,5 +1,4 @@
 # Environment and credentials
-.env*
 !.env.example
 *.pem
 *.key
@@ -43,6 +42,6 @@ temp/
 Thumbs.db
 Desktop.ini
 .idea/
-.vscode/
 *.swp
 *.swo
+config.bat
