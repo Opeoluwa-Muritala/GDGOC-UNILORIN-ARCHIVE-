@@ -359,7 +359,7 @@ export function SubmissionWizard() {
         throw new ApiError("The API did not confirm this submission. Please try again.");
       }
 
-      router.push(`/submitted/${encodeURIComponent(result.id)}`);
+      router.replace("/");
     } catch (cause) {
       if (cause instanceof ApiError) {
         setErrors((current) => ({ ...current, ...(cause.fields ?? {}) }));
