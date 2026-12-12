@@ -108,13 +108,13 @@ Encoding: **`multipart/form-data`** (not JSON).
 | `programme` | Yes | Free text, max 100 characters |
 | `year` | Yes | Integer from 2000 to 2100 |
 | `description` | Yes | Max 500 characters |
-| `builders` | Yes | Builder names separated by newlines; derived from `members[].fullName` |
 | `githubUrl` | One of three | `https://github.com/<owner>/<repo>` |
 | `liveUrl` | One of three | Valid `http` or `https` URL |
-| `members` | Yes | **A JSON string**: array with at least 1 member, see below |
+| `members` | Yes | **A JSON string**: array with 1 to 20 members, see below |
 | `website` | Honeypot | **Hidden input, always sent empty.** See below |
 
 Leading and trailing spaces are trimmed. Empty `githubUrl` or `liveUrl` fields are treated as not provided, so the frontend can send them blank.
+The stored builder names are derived from each member's `fullName`; do not send a separate `builders` field.
 
 ### `members` (JSON string)
 
@@ -165,7 +165,6 @@ form.append('year', String(year));
 form.append('description', description);
 if (githubUrl) form.append('githubUrl', githubUrl);
 if (liveUrl) form.append('liveUrl', liveUrl);
-form.append('builders', members.map((member) => member.fullName.trim()).filter(Boolean).join('\n'));
 form.append('members', JSON.stringify(members));
 form.append('website', honeypotValue); // hidden input, normally ''
 form.append('cover', coverFile);
