@@ -39,5 +39,8 @@ export const projectSchema = z.object({
   description: z.string().trim().min(1, 'Description is required').max(500, 'Max 500 characters'),
   githubUrl: githubUrl.optional(),
   liveUrl: liveUrl.optional(),
-  members: z.array(memberSchema).min(1, 'Add at least one team member'),
+  members: z
+    .array(memberSchema)
+    .min(1, 'Add at least one team member')
+    .max(20, 'Add 20 team members or fewer'),
 });
